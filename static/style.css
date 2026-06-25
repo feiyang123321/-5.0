@@ -1,0 +1,397 @@
+/* 班级学情分析系统 v5.0 — 统一样式表 */
+/* 从 v4.5 app.py 提取，独立管理，便于维护和定制 */
+
+/* ========== 全局基础 ========== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+div[data-testid="stAppViewContainer"] {
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #f5f7f5 0%, #e8f5e9 50%, #f1f8e9 100%);
+    background-attachment: fixed;
+}
+
+div[data-testid="stAppViewContainer"]::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, #1b5e20, #2e7d32, #43a047, #66bb6a, #a5d6a7);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+/* ========== 侧边栏 ========== */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #1b5e20 0%, #2e7d32 40%, #388e3c 100%) !important;
+}
+
+section[data-testid="stSidebar"] * {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+section[data-testid="stSidebar"] .stSelectbox label,
+section[data-testid="stSidebar"] .stRadio label,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] div {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+section[data-testid="stSidebar"] .stSelectbox > div > div,
+section[data-testid="stSidebar"] input,
+section[data-testid="stSidebar"] .stTextInput > div > div {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 8px !important;
+    color: white !important;
+}
+
+section[data-testid="stSidebar"] .stRadio label[data-testid="stWidgetLabel"] {
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+}
+
+section[data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 14px !important;
+    margin: 3px 0;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+section[data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+section[data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label[data-checked="true"] {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+section[data-testid="stSidebar"] hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    margin: 12px 0;
+}
+
+section[data-testid="stSidebar"] .stSuccess,
+section[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-left: 3px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 8px !important;
+}
+
+section[data-testid="stSidebar"] .stPopover {
+    background: transparent !important;
+}
+
+section[data-testid="stSidebar"] ::-webkit-scrollbar {
+    width: 4px;
+}
+section[data-testid="stSidebar"] ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+/* 侧边栏始终可见，不允许折叠 */
+section[data-testid="stSidebar"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 21rem !important;
+    min-width: 21rem !important;
+    max-width: 21rem !important;
+    transform: none !important;
+    flex-shrink: 0 !important;
+    clip: auto !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    translate: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    height: auto !important;
+}
+section[data-testid="stSidebar"] > div {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+[data-testid="stSidebarContent"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+[data-testid="stSidebarCollapsedControl"] { display: none !important; }
+button[kind="header"][data-testid="baseButton-header"] { display: none !important; }
+
+@media (max-width: 768px) {
+    section[data-testid="stSidebar"] {
+        width: 21rem !important;
+        min-width: 21rem !important;
+        display: flex !important;
+    }
+}
+
+/* ========== Metric 卡片 ========== */
+[data-testid="stMetric"] {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(46, 125, 50, 0.08);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 0.5rem !important;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.15);
+}
+
+[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555;
+}
+
+[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+/* ========== Tab 标签 ========== */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 4px;
+    background: rgba(46, 125, 50, 0.04);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.25s ease;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: rgba(46, 125, 50, 0.08);
+    color: #2e7d32;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #2e7d32, #43a047) !important;
+    color: white !important;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #2e7d32 !important;
+    height: 3px !important;
+    border-radius: 3px !important;
+}
+
+.stTabs [data-baseweb="tab-border"] { display: none; }
+
+/* ========== 按钮 ========== */
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="stFormSubmitButton"] {
+    background: linear-gradient(135deg, #2e7d32, #43a047);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    box-shadow: 0 4px 16px rgba(46, 125, 50, 0.4);
+    transform: translateY(-1px);
+}
+
+.stButton > button[kind="secondary"] {
+    border-radius: 10px;
+    border: 1px solid #a5d6a7;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    border-color: #66bb6a;
+    background: rgba(46, 125, 50, 0.05);
+}
+
+/* ========== Expander/DataFrame ========== */
+.streamlit-expanderHeader {
+    border-left: 3px solid #43a047;
+    border-radius: 8px;
+    background: rgba(46, 125, 50, 0.03);
+    margin-top: 0.3rem !important;
+    margin-bottom: 0.3rem !important;
+}
+
+[data-testid="stExpander"] details {
+    border: 1px solid rgba(46, 125, 50, 0.12) !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stDataFrame"] {
+    border-radius: 10px;
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ========== 标题/排版 ========== */
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+.main .block-container {
+    padding-top: 0.5rem !important;
+}
+
+h1 {
+    color: #1b5e20 !important;
+    font-weight: 700 !important;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #2e7d32, #66bb6a, transparent) 1;
+    padding-bottom: 6px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+h2 { color: #2e7d32 !important; font-weight: 600 !important; margin-top: 0.8rem !important; margin-bottom: 0.4rem !important; }
+h3 { color: #388e3c !important; font-weight: 600 !important; margin-top: 0.6rem !important; margin-bottom: 0.3rem !important; }
+p   { margin-bottom: 0.3rem !important; }
+hr  { margin-top: 0.8rem !important; margin-bottom: 0.8rem !important; }
+
+[data-testid="stTabContent"] { padding-top: 0.5rem !important; }
+
+/* ========== 表单控件 ========== */
+.stSelectbox > div > div { border-radius: 8px !important; border-color: #c8e6c9 !important; }
+.stTextInput > div > div { border-radius: 8px !important; border-color: #c8e6c9 !important; }
+.stTextArea > div > div  { border-radius: 8px !important; border-color: #c8e6c9 !important; }
+
+/* ========== 滚动条 ========== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #a5d6a7; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #66bb6a; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ========== 自定义业务样式 ========== */
+.metric-card {
+    background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+    padding: 1rem;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.25);
+}
+
+.warning-red {
+    background-color: #ffebee;
+    border-left: 4px solid #c62828;
+    padding: 10px 14px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.warning-yellow {
+    background-color: #fff8e1;
+    border-left: 4px solid #f9a825;
+    padding: 10px 14px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.warning-green {
+    background-color: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    padding: 10px 14px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.ai-badge {
+    background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.rating-A {
+    display: inline-block;
+    background: linear-gradient(135deg, #2e7d32, #43a047);
+    color: white;
+    padding: 3px 14px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.rating-B {
+    display: inline-block;
+    background: linear-gradient(135deg, #1565c0, #1e88e5);
+    color: white;
+    padding: 3px 14px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.rating-C {
+    display: inline-block;
+    background: linear-gradient(135deg, #f9a825, #fdd835);
+    color: #5d4037;
+    padding: 3px 14px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.rating-D {
+    display: inline-block;
+    background: linear-gradient(135deg, #c62828, #e53935);
+    color: white;
+    padding: 3px 14px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+header { background: transparent !important; border-bottom: none !important; }
+[data-testid="stLogo"] { display: none !important; }
+[data-testid="stToolbar"] { display: none !important; }
+
+/* ========== 隐藏 Streamlit 内置菜单项（Clear caches 等）========== */
+#MainMenu { visibility: hidden !important; }
+#MainMenu button, [data-testid="stBaseButton-header"] {
+    display: none !important;
+}
+
+/* 隐藏 Clear caches / Report bug 等菜单触发的弹窗 */
+[data-testid="stModal"] [aria-label="Clear caches"],
+[role="dialog"]:has(> div > p:text("caches")) {
+    display: none !important;
+}

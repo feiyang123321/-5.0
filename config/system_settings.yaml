@@ -1,0 +1,117 @@
+# 班级学情分析系统 v5.0 配置文件
+# 支持多年级、多班级架构
+
+school:
+  name: "南郑区中所中学"
+  short_name: "中所中学"
+  teacher_name: ""
+
+# v6.0: 多年级结构 — 每个年级独立配置班级前缀、班级数量和科目
+grades:
+  - name: "七年级"
+    class_prefix: "七年级"
+    class_count: 14
+    subjects:
+      - name: "语文"
+        full_score: 120
+      - name: "数学"
+        full_score: 120
+      - name: "英语"
+        full_score: 120
+      - name: "道德与法治"
+        full_score: 100
+      - name: "历史"
+        full_score: 100
+      - name: "地理"
+        full_score: 100
+      - name: "生物"
+        full_score: 100
+  - name: "八年级"
+    class_prefix: "八年级"
+    class_count: 14
+    subjects:
+      - name: "语文"
+        full_score: 120
+      - name: "数学"
+        full_score: 120
+      - name: "英语"
+        full_score: 120
+      - name: "物理"
+        full_score: 100
+      - name: "化学"
+        full_score: 100
+      - name: "生物"
+        full_score: 100
+      - name: "历史"
+        full_score: 100
+      - name: "地理"
+        full_score: 100
+      - name: "道德与法治"
+        full_score: 100
+  - name: "九年级"
+    class_prefix: "九年级"
+    class_count: 14
+    subjects:
+      - name: "语文"
+        full_score: 120
+      - name: "数学"
+        full_score: 120
+      - name: "英语"
+        full_score: 120
+      - name: "物理"
+        full_score: 100
+      - name: "化学"
+        full_score: 100
+      - name: "道德与法治"
+        full_score: 100
+      - name: "历史"
+        full_score: 100
+
+page:
+  title: "班级学情智能分析与预警系统"
+  icon: "📊"
+  sidebar_state: "expanded"
+
+ai:
+  provider: "local_llm"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com"
+  local_llm_base_url: ""
+  local_llm_model: ""
+  local_llm_enabled: false
+  template_fallback: false
+
+warning:
+  # 学生级预警
+  score_drop_pct: 10
+  below_avg_pct: 20
+  subject_gap: 30
+  rank_drop_threshold: 10
+  rank_rise_threshold: 10
+  top_stagnation_pct: 20
+  target_gap: 15
+  # 班级级预警（新增）
+  class_avg_drop_pct: 5
+  class_vs_grade_pct: 10
+  class_polarization_threshold: 25
+  # 年级级预警（新增）
+  grade_avg_drop_pct: 3
+
+rating:
+  A: 0.85
+  B: 0.70
+  C: 0.60
+
+score_levels:
+  优秀: 0.85
+  良好: 0.70
+  及格: 0.60
+  不及格: 0.00
+
+privacy:
+  auto_anonymize: true
+  show_rank_to_student: false
+
+server:
+  host: "0.0.0.0"
+  port: 8501

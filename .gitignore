@@ -1,0 +1,43 @@
+# Python 虚拟环境
+venv/
+venv_*/
+.venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 数据库（含学生隐私数据）
+data/school.db
+data/*.db
+
+# 加密密钥
+data/.encryption_key
+
+# 用户配置和运行时数据
+data/user_settings.json
+data/system_settings.yaml
+data/first_run_password.txt
+
+# 日志
+data/logs/
+*.log
+
+# 导出文件
+data/exports/
+exports/
+
+# 环境变量
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# 浏览器 Profile 数据
+data/browser_profile_*/
+*.zip
+*.7z
+*.tar.gz
